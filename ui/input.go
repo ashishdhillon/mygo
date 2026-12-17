@@ -1686,7 +1686,8 @@ func (e *engine) scroll(p Point, dx, dy float32, precise bool) (took, sideways b
 		x := e.x(id)
 		n := e.n(id)
 		can := sy && (dy > 0 && x.scrollY < x.contentH-n.h || dy < 0 && x.scrollY > 0) ||
-			sx && (dx > 0 && x.scrollX < x.contentW-n.w || dx < 0 && x.scrollX > 0)
+			sx && (dx > 0 && x.scrollX < x.contentW-n.w || dx < 0 && x.scrollX > 0) ||
+			(!precise && !e.reduceMotion && e.wheelOpposes(id, dx, dy))
 		if can {
 			e.tipsScrolled(id)
 			if !sx {

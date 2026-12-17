@@ -43,6 +43,21 @@ func (e *engine) wheelAt(id nodeID) (float32, float32) {
 	return x.scrollX, x.scrollY
 }
 
+// wheelOpposes reports whether container id has a pending wheel glide
+// moving against dx, dy, so a reversal reaches wheelScroll even while
+// the scroll offset itself still sits at an edge before the first frame.
+func (e *engine) wheelOpposes(id nodeID, dx, dy float32) bool {
+	gen := e.n(id).gen
+	for i := range e.wheels {
+		g := &e.wheels[i]
+		if g.id != id || g.gen != gen {
+			continue
+		}
+		return g.dx*dx < 0 || g.dy*dy < 0
+	}
+	return false
+}
+
 // wheelScroll scrolls container id by a notch of dx, dy smoothly, on top
 // of what notches on their way there have left to go.
 func (e *engine) wheelScroll(id nodeID, dx, dy float32) {
